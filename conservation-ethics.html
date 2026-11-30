@@ -2,62 +2,213 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Insect Nobody Cares About</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#22342b;font:17px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{background:#244d3e;color:white;padding:24px;border-radius:12px 12px 0 0}header p{margin:0;font-size:13px;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:6px 0}article{background:white;border:1px solid #cbd9ce;border-top:0;padding:clamp(18px,4vw,30px);border-radius:0 0 12px 12px}h2{font-size:25px;line-height:1.25;margin:0 0 18px}h3{font-size:19px;margin:22px 0 8px}p{margin:0 0 14px}.muted,footer{color:#506459;font-size:14px}footer{padding:12px 4px}.progress{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:20px}.progress span{white-space:nowrap}progress{accent-color:#244d3e;width:100%;height:12px}.context{padding:13px 16px;background:#edf4ef;border-left:4px solid #244d3e;margin:15px 0}.context p:last-child,.twist p:last-child{margin-bottom:0}.choice{display:block;width:100%;text-align:left;border:1.5px solid #a9bdb0;background:white;border-radius:8px;margin:10px 0;padding:14px 17px;font:inherit;color:inherit;cursor:pointer}.choice strong{display:block;color:#244d3e;margin-bottom:4px}.choice:hover,.secondary:hover{background:#edf4ef}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary,.secondary{font:inherit;font-weight:650;padding:11px 16px;border-radius:8px;cursor:pointer;border:1px solid #244d3e}.primary{background:#244d3e;color:white}.secondary{background:white;color:#244d3e}button:focus-visible{outline:3px solid #a76b12;outline-offset:3px}#stage:focus{outline:none}.barrow{margin:13px 0}.barlabel{display:flex;justify-content:space-between;font-weight:650;font-size:15px}.track{height:13px;background:#e5ebe6;border-radius:8px;overflow:hidden}.fill{height:100%;background:#38735b;border-radius:8px}.twist{background:#fff8e7;border:1px solid #d5bf87;padding:16px;border-radius:8px;margin:15px 0}.twist h3{margin-top:0}li{margin-bottom:9px}textarea{width:100%;min-height:120px;font:inherit;padding:12px;border:1px solid #a9bdb0;border-radius:8px}details{margin-top:18px}summary{cursor:pointer;font-weight:650}@media(max-width:500px){main{padding:8px}header{padding:18px}}
-</style></head><body><main><header><p>Conservation ethics · An interactive dilemma</p><h1>The Insect Nobody Cares About</h1></header><article id="stage" tabindex="-1" aria-label="Adventure stage"></article><footer>Fictional teaching scenario. No accounts, tracking scripts, answer uploads or grades. Refreshing restarts the adventure.</footer></main><noscript>This activity requires JavaScript.</noscript>
+</style></head><body><main><header><p>Conservation ethics · An interactive dilemma</p><h1>The Insect Nobody Cares About</h1></header><article id="stage" tabindex="-1" aria-label="Adventure stage"></article><footer>This is a made-up story. No login is needed. Your answers are not saved or sent anywhere. Reloading this page starts the story over.</footer></main><noscript>This activity requires JavaScript.</noscript>
 <script>
 "use strict";
 const types={
- H:{name:"Anthropocentrism",definition:"Human interests and well-being are the ultimate basis for moral decisions. Nature can merit strong protection for health, livelihoods, recreation, cultural meaning and future generations, even when its benefits are not immediately apparent."},
- B:{name:"Biocentrism",definition:"Individual living organisms have intrinsic moral worth independently of their usefulness to humans or their ecological roles. This does not require treating every organism identically or forbidding all killing."},
- E:{name:"Ecocentrism",definition:"Species, ecological communities, evolutionary processes and the integrity of ecosystems have intrinsic value, beyond their usefulness to people or the interests of individual organisms."}
+  "H": {
+    "name": "Anthropocentrism",
+    "definition": "Human-centered thinking. People come first when you decide what is right or wrong. You may want to protect forests, lakes, and animals because they help people now or in the future."
+  },
+  "B": {
+    "name": "Biocentrism",
+    "definition": "Life-centered thinking. Every living thing matters in its own right, even if it is tiny, ugly, common, or of no known use to people. This does not mean you can never kill a living thing, but its life matters when you make a choice."
+  },
+  "E": {
+    "name": "Ecocentrism",
+    "definition": "Nature-as-a-whole thinking. You care about the whole system: the different kinds of living things, the soil, water, and the ways they work together. You may sometimes harm individual plants or animals to keep the whole system healthy, even if people gain nothing."
+  }
 };
 const plans={
- H:{name:"Build at the original site",context:"Your recommendation would fund the full clinic and recreation center, but eliminate the wetland and its resident midge population."},
- B:{name:"Build at a previously developed site",context:"Your recommendation would preserve the wetland and its residents, but the higher construction cost would reduce clinic services."},
- E:{name:"Build and restore a larger wetland",context:"Your recommendation would retain most clinic services and restore a larger degraded wetland nearby, but eliminate most of the existing midges. The restoration is predicted to improve native diversity and connectivity."}
+  "H": {
+    "name": "Build on the wetland",
+    "context": "You chose to fill in the wetland and build the full center there. The town can offer all its planned services, but the midges and many other living things there will die."
+  },
+  "B": {
+    "name": "Build on the old factory lot",
+    "context": "You chose the empty factory lot. The wetland and its living things will stay, but the town must give up the indoor gym to pay for work on the lot."
+  },
+  "E": {
+    "name": "Build on the wetland and repair the damaged marsh",
+    "context": "You chose to fill in the original wetland and use some of the money to repair a larger marsh nearby. The town can keep the gym, but it will be smaller. Many living things in the original wetland will die."
+  }
 };
 const questions=[
- {title:"A town needs your vote",intro:[
- "You serve on the planning commission of a growing town. A grant will pay for a community center offering affordable medical care, physical therapy, exercise facilities and after-school programs. Many residents currently travel considerable distances for these services.",
- "The proposed site is a muddy, seasonally flooded woodland wetland. Few people visit it. A survey finds an uncommon, tiny gray nonbiting midge whose larvae live in submerged leaf litter. The adults resemble mosquitoes, but do not bite.",
- "Similar midges have been reported elsewhere. No special economic, medicinal or ecological role has been demonstrated for this population. Assume all three plans are legal and financially feasible. You must recommend one."],prompt:"Which plan would you support, and why?",options:[
- {k:"H",label:"Build the center at the original site.",why:"The full range of community services matters most. The loss of the midges is unfortunate, but no comparable benefit to people has been established."},
- {k:"B",label:"Build on previously developed land instead.",why:"The higher costs would reduce clinic services, but the existing insects and other living organisms have worth in their own right."},
- {k:"E",label:"Build at the original site and restore a larger degraded wetland.",why:"Retain most services and improve the ecological community as a whole, even though most organisms at the original site would die."}]},
- {title:"A little money remains",intro:[
- "Before construction, the commission finds enough additional money for exactly one measure. It can fund mobile medical care, a program to rescue organisms from nearby drainage works, or restoration of a disrupted floodplain connection. All three measures are equally feasible and none changes your construction recommendation.",
- "Biologists expect the rescue program to save many individual insects, worms and plants, but their species are secure. The floodplain project would restore ecological processes and connectivity. Neither conservation project has a demonstrated human benefit."],prompt:"Which measure deserves priority?",options:[
- {k:"E",label:"Reconnect the floodplain.",why:"Restore ecological processes and the integrity of the landscape, even if few individual organisms are rescued."},
- {k:"H",label:"Provide mobile medical care.",why:"Direct the limited public funds to human needs where benefits are clear."},
- {k:"B",label:"Rescue the organisms.",why:"Prevent avoidable deaths of living beings, even if their populations and ecological functions are secure."}]},
- {title:"An unwanted plant",intro:[
- "In a neighboring wetland, a newly introduced aquatic plant spreads rapidly. Its dense mats block sunlight and reduce oxygen, threatening several native populations. The introduced plants are themselves living and thriving.",
- "A targeted removal would kill thousands of plants and some native organisms, but preserve the characteristic wetland community. Gentler containment would kill far fewer organisms immediately, but several native species would probably disappear locally. Doing nothing costs the town nothing. The site is isolated from human water supplies and recreation; no appreciable human effects are expected beyond the management costs."],prompt:"Which consideration should carry the most weight?",options:[
- {k:"B",label:"Use gentler containment.",why:"Give serious weight to the lives of individual plants and animals, including introduced ones, even if the native community changes."},
- {k:"E",label:"Remove the introduced plant and restore the wetland.",why:"Protect the integrity and diversity of the native community, even if that requires killing individual organisms."},
- {k:"H",label:"Spend the funds on other public needs.",why:"Without a meaningful benefit to people, this intervention should not take priority over human needs."}]},
- {title:"An uncertain discovery",intro:[
- "A different parcel contains inconspicuous soil-dwelling springtails. Scientists are unsure whether they belong to a unique species or a widespread one. The parcel is slated for public road expansion.",
- "A survey could resolve the uncertainty but would delay the road for a year. A narrower redesign would save most individual springtails but still fragment their habitat. It would cost less than the delay and retain most of the traffic benefit. There is no evidence of a special human benefit from the springtails."],prompt:"What do you recommend?",options:[
- {k:"H",label:"Proceed with the road as planned.",why:"The known human benefits and costs should govern unless evidence shows an important human interest in protecting the springtails."},
- {k:"E",label:"Delay the project and investigate.",why:"Avoid irreversible loss of a potentially unique evolutionary lineage and habitat connectivity before deciding."},
- {k:"B",label:"Use the narrower redesign.",why:"Prevent foreseeable harm to individual organisms, regardless of whether the springtails turn out to be a separate species."}]},
- {title:"A conservation fund",intro:[
- "The town establishes a permanent conservation fund. It can support only one of three equally expensive priorities. Scientists predict that each protects something different most effectively.",
- "One safeguards natural areas that provide clean water, cooling and recreation. Another minimizes human-caused deaths of common and uncommon organisms. A third maintains connectivity, native diversity and natural disturbance regimes, even where management kills some organisms and no measurable human benefits result."],prompt:"Which guiding principle should the fund adopt?",options:[
- {k:"B",label:"Minimize avoidable harm to living organisms.",why:"Individual organisms deserve consideration regardless of rarity, ecological importance or usefulness."},
- {k:"H",label:"Protect nature for people, now and in the future.",why:"Human well-being and the interests of future generations provide the strongest reasons for conservation."},
- {k:"E",label:"Maintain ecological integrity.",why:"Species, communities and ecological processes deserve protection in their own right, even where individual organisms or people do not benefit."}]}
+  {
+    "title": "Where should the town build?",
+    "intro": [
+      "Imagine that you live in a small town. You are one of the people who get to vote on a new community center. The center will have a doctor's office, rooms for children to go after school, and an indoor gym. Right now, many families have to drive a long way to get these services.",
+      "The town has a fixed amount of money. It cannot afford to do everything it wants. There are two places where it could build the center.",
+      "Place 1 is a wetland: a low, muddy area where water collects during part of the year. It is full of wet leaves. It is not a park, and few people go there. It is the cheapest place to build. Workers would drain the water, fill in the wetland with dirt, and build on top of it.",
+      "A scientist has found tiny gray flies called midges living there. They look a little like mosquitoes, but they do not bite. Their young live in the water and mud. The scientist thinks the same kind of midge lives in several other places. Nobody knows of anything special these flies do for people or for the wetland. Most of the midges living here would die if their home were filled in.",
+      "Place 2 is an empty lot where a factory once stood. The factory is gone, but there is old concrete and rubble to clear away. Very few plants or animals live there. Making this land ready for a new building will cost more. The town could still build the doctor's office and the after-school rooms, but it would have to give up the gym.",
+      "There is also a third plan. Near town is a large marsh that was damaged years ago when people dug ditches to drain it. A marsh is a wetland with lots of grasses and other plants. Workers could block the old ditches so water returns, and plant the kinds of plants that used to grow there. Scientists expect this larger marsh to become a home for more kinds of plants and animals than the small wetland. The town could pay for this work if it built on the cheaper wetland site and made the gym smaller. The original midges would still lose their home."
+    ],
+    "prompt": "You have one vote. Which plan and reason are closest to your own?",
+    "options": [
+      {
+        "k": "H",
+        "label": "Build on the wetland. Keep the full center.",
+        "why": "The town needs all of its planned services. I would not give up the gym to save these flies when we know of no benefit they provide to people."
+      },
+      {
+        "k": "B",
+        "label": "Build on the old factory lot. Give up the gym.",
+        "why": "The flies and other living things in the wetland deserve to live, even if they do not help people. I would rather give up the gym than kill them."
+      },
+      {
+        "k": "E",
+        "label": "Build on the wetland. Repair the larger marsh and build a smaller gym.",
+        "why": "I would accept the loss of the living things in the small wetland if the larger marsh becomes a healthier home for more kinds of plants and animals."
+      }
+    ]
+  },
+  {
+    "title": "A little extra money",
+    "intro": [
+      "Before any building starts, the town receives a small gift of money. There is enough for one extra project, but not for two or three. Your choice about where to build the center will stay the same.",
+      "First, the town could pay a nurse to visit people who cannot easily get to a doctor's office.",
+      "Second, a crew is about to clean out an old roadside ditch. Many small worms, snails, and insects live there. The crew could save many of them by moving them to another wet ditch before the work starts. All these kinds of animals are common in the area, so none is in danger of dying out.",
+      "Third, the town could remove an old dirt barrier between two nearby wetlands. Right now, water cannot flow between them. Removing it would allow water to flow again and help plants and animals move between the two areas. That would help the wetlands work together as one larger natural area. Some small animals would die during the work.",
+      "All three projects cost the same. The last two are not expected to help people in any known way."
+    ],
+    "prompt": "Which extra project would you pay for?",
+    "options": [
+      {
+        "k": "E",
+        "label": "Remove the dirt barrier.",
+        "why": "I would help the two wetlands become one healthier natural area, even if some small animals die during the work."
+      },
+      {
+        "k": "H",
+        "label": "Pay for the nurse's visits.",
+        "why": "I would use the money to help people who need medical care."
+      },
+      {
+        "k": "B",
+        "label": "Move the worms, snails, and insects.",
+        "why": "I would save as many of their lives as I can, even though these kinds of animals are common and do not need saving as a group."
+      }
+    ]
+  },
+  {
+    "title": "Should the town bring back a pond?",
+    "intro": [
+      "Years ago, a shallow pond outside town dried up after people dug a ditch to carry its water away. Today, the dry ground is covered with common weeds, and many little beetles live among them.",
+      "Scientists say the town could fill in the ditch and bring back the pond. Frogs, water insects, and water plants that once lived there would return. The pond would also give these kinds of living things a home during dry years.",
+      "But flooding the dry ground would kill most of the weeds and many of the beetles living there now. The town could instead keep the land dry and spend the same amount of money putting up a fence to protect those living things from future building work.",
+      "The pond is far from homes, roads, and places where people swim or fish. Neither plan would offer a known benefit to people. The town could also spend the money on fixing broken sidewalks."
+    ],
+    "prompt": "What should the town do?",
+    "options": [
+      {
+        "k": "B",
+        "label": "Protect the dry land as it is now.",
+        "why": "I do not want to kill the plants and beetles that already live there simply to make a home for different living things."
+      },
+      {
+        "k": "E",
+        "label": "Bring back the pond.",
+        "why": "The pond and the many kinds of living things that once lived there are worth bringing back, even if some plants and animals now living there die."
+      },
+      {
+        "k": "H",
+        "label": "Fix the sidewalks instead.",
+        "why": "I would spend the town's money on something that clearly helps people."
+      }
+    ]
+  },
+  {
+    "title": "The tiny animals beside the road",
+    "intro": [
+      "The town has another problem. A busy road has only two lanes, and drivers often get stuck in traffic. The town wants to add two more lanes.",
+      "Along the road is a strip of damp soil where tiny animals called springtails live. Most are smaller than a grain of rice. They feed on things like dead leaves and fungi. Nobody knows of a special benefit these springtails provide to people.",
+      "A scientist notices that these springtails look a little different from ones found elsewhere. They might be a kind found only here, or they might be a common kind. If they are found only here and all of them die, that kind of animal could disappear from Earth forever. A year of searching and testing would help scientists find out.",
+      "The town could build the road as planned now, which would destroy their home. It could also build a smaller road with a turn lane. That would still help traffic, though not as much. The smaller road would leave most of the springtails alive, but split their home into two pieces. A small group of animals might not survive there for many years. The last choice is to wait a year for the study before deciding what road to build."
+    ],
+    "prompt": "Which choice and reason make the most sense to you?",
+    "options": [
+      {
+        "k": "H",
+        "label": "Build the four-lane road now.",
+        "why": "People need relief from traffic. I would not make them wait a year for animals that have no known special benefit to them."
+      },
+      {
+        "k": "E",
+        "label": "Wait a year for the study.",
+        "why": "I want to find out whether this kind of animal could disappear from Earth before we decide to destroy or split up its home."
+      },
+      {
+        "k": "B",
+        "label": "Build the smaller road with a turn lane.",
+        "why": "I want to save most of the animals that are alive right now, whether they belong to a rare kind or a common kind."
+      }
+    ]
+  },
+  {
+    "title": "What should the town protect?",
+    "intro": [
+      "The town leaders decide to set aside money each year to protect nature. They ask you to help write a rule for how to spend that money. The rule will guide decisions for many years, not just decisions about the midges.",
+      "One rule would protect places that help people: for example, trees that give shade on hot days, wetlands that help keep water clean, and woods where families can hike.",
+      "A second rule would focus on saving the lives of plants and animals. For example, workers would look for ways to avoid killing even common weeds, worms, and insects when they work on public land.",
+      "A third rule would focus on keeping whole natural areas healthy. For example, it could pay to connect two pieces of forest so animals can move between them, or bring back a kind of plant that has disappeared. It could also allow workers to kill some living things when needed to keep the whole area healthy.",
+      "The town can afford just one main rule. Each would cost about the same."
+    ],
+    "prompt": "Which rule best matches what you think matters most?",
+    "options": [
+      {
+        "k": "B",
+        "label": "Protect the lives of plants and animals.",
+        "why": "Living things matter in their own right, whether or not they are rare or helpful."
+      },
+      {
+        "k": "H",
+        "label": "Protect nature because it helps people.",
+        "why": "The needs of people today and of people in the future should come first."
+      },
+      {
+        "k": "E",
+        "label": "Protect whole natural areas and the different kinds of life in them.",
+        "why": "The health of nature as a whole matters in its own right, even when some living things must die or people gain nothing."
+      }
+    ]
+  }
 ];
 const twists={
- H:{title:"The midge is a hidden ally",body:[
- "Five years later, scientists discover that the midge larvae burrow through oxygen-poor sediments, stimulating microbial processes that remove excess nitrogen from water. Experiments indicate that other local species cannot fully compensate. Despite modest abundance, the midge has a disproportionately large effect on nutrient processing: it acts as a local keystone species.",
- "The original wetland also supplies dispersing adults to downstream habitats. Watershed models predict that losing the population and its wetland would increase nutrient loading into a reservoir. Harmful algal blooms could close swimming areas, harm fisheries and increase drinking-water treatment costs. The human costs may outweigh the savings from building at the original site."],challenge:"How can you determine whether a species is valuable to humans before deciding its fate? Should a species receive protection when its benefits are still unknown?"},
- B:{title:"Protecting life requires killing life",body:[
- "Five years later, an introduced aquatic plant threatens the original wetland if it survives, and threatens neighboring wetlands regardless of your construction decision. Dense mats lower oxygen and displace native organisms, including midges.",
- "Field trials show that targeted removal would kill thousands of introduced plants and hundreds of native organisms, but would prevent much larger losses of native life in subsequent years. No effective nonlethal solution is available. Both the introduced plants and the organisms they threaten are living beings."],challenge:"If individual organisms have intrinsic value, how do you weigh lives deliberately taken against lives otherwise lost? Is maintaining native biodiversity a sufficient reason to kill?"},
- E:{title:"More species, but an irreversible loss",body:[
- "Five years later, preserved specimens from the original survey reveal that the gray midge was misidentified. Genetic and anatomical evidence indicates an undescribed lineage found nowhere else. Extensive surveys find no other population.",
- "The proposed replacement wetland could support more native species and better connectivity than the original, and other insects could perform similar ecological functions. But laboratory studies indicate that the unique midge requires a combination of soil and seasonal flooding found only at the original site. Destroying that site would probably cause global extinction; the restoration cannot replace the lineage."],challenge:"Can greater local biodiversity and improved ecosystem functioning compensate for a global extinction? When ecological goals conflict across scales, which feature of biodiversity takes priority?"}
+  "H": {
+    "title": "A tiny fly has a big job",
+    "body": [
+      "Remember the gray midges from the first decision? The town has not started building yet. A new study has just come out, and the results surprise everyone.",
+      "Rain washes fertilizer from lawns and farms into streams. Some fertilizer helps plants grow, but too much in a lake can cause tiny living things called algae to grow out of control. The water can turn green, smell bad, and become unsafe for people or animals.",
+      "The young midges dig little tunnels in the wetland mud. These tunnels help bacteria (tiny living things) remove some of the extra fertilizer from the water. Scientists tested the mud with and without these midges. Without them, much more fertilizer stayed in the water. Other small animals did not do the same job nearly as well.",
+      "The wetland is also a place where new midges grow up. Some fly away and lay eggs in other wetlands along the stream. If the town fills in this wetland, the midges farther downstream may become much less common as well.",
+      "That stream flows into a lake where families swim and fish. The town also gets its drinking water from the lake. Scientists warn that the loss of the wetland and its midges could cause more algae to grow in the lake. The town might need to close swimming areas and spend much more money making the water safe to drink.",
+      "A kind of living thing that has a very large effect on its natural home, even when there are not many of them, is called a keystone species. In this made-up story, the midge turns out to be one."
+    ],
+    "challenge": "You may have thought the midges did not help people. Now you know they might. How could you make good choices about other small living things when scientists have not yet learned what they do?"
+  },
+  "B": {
+    "title": "What if saving lives means taking other lives?",
+    "body": [
+      "While the town is still making its plans, scientists find a problem in a wetland near the building site. A floating plant from another part of the world has gotten into the water. It probably came from a garden pond.",
+      "The plant grows so fast that it forms a thick green cover over the water. It blocks sunlight from reaching the plants below. As the plants under the water die and rot, the water loses oxygen. Many water animals need that oxygen to live.",
+      "Scientists say that if people do nothing, thousands of snails, insects, and other small animals could die over the next few years. Many of the plants that used to live there would die too.",
+      "Workers could kill the floating plants now and remove them. This would allow light to reach the water again and help bring back oxygen. But the workers would have to kill thousands of healthy floating plants and would also kill some of the small animals hiding in them.",
+      "Scientists have looked for ways to move the plants without killing them, but there are too many and they grow back too fast. A gentler method could slow the spread for a while, but would not stop it. There is no known way to save all the living things involved."
+    ],
+    "challenge": "The floating plants are alive, just like the midges, snails, and other living things. If every life matters, how do you decide which lives to save? Does caring about every living thing mean you should never kill one?"
+  },
+  "E": {
+    "title": "A bigger marsh is not the same as this wetland",
+    "body": [
+      "Remember the plan to fill in the small wetland and repair the larger marsh? Before building starts, a scientist finishes looking closely at the gray midges.",
+      "The scientist discovers that the midges in the small wetland are actually a different kind from the ones found elsewhere. Scientists search many other wetlands and cannot find this kind anywhere else. It seems to live only in the small wetland.",
+      "The larger marsh can still become a home for more kinds of plants and animals than the small wetland. But tests show that these particular midges need a special mix of mud and water that is found only in the small wetland. Moving them to the larger marsh would not work.",
+      "Here is the hard choice: the town might be able to turn the larger marsh into a home for 60 kinds of plants and animals, while the small wetland is home to only 30 kinds. But if the town fills in the small wetland, one of those kinds — the gray midge — could disappear from Earth forever. That is called extinction.",
+      "Other kinds of insects can do the same jobs as this midge. Scientists do not expect people or the health of the larger marsh to suffer because this kind is gone. But once a kind of animal is extinct, we cannot bring it back."
+    ],
+    "challenge": "Is a larger wetland with more kinds of life always better? Is gaining homes for many common kinds of plants and animals worth losing one kind that lives nowhere else on Earth?"
+  }
 };
 let state={answers:[],revision:null,management:null};
 const root=document.getElementById("stage");
@@ -68,14 +219,14 @@ function set(markup,focus=true){root.innerHTML=markup;if(focus){root.focus({prev
 function actions(items){const d=document.createElement("div");d.className="actions";items.forEach(x=>d.append(btn(...x)));root.append(d);}
 function choice(o,callback){const b=btn("",callback,"choice");const title=document.createElement("strong");title.textContent=o.label;const why=document.createElement("span");why.textContent=o.why;b.append(title,why);root.append(b);}
 function restart(){state={answers:[],revision:null,management:null};intro();}
-function intro(focus=true){set("<h2>What deserves protection — and why?</h2>"+p("You will make five decisions for a town facing difficult conservation choices. There are no correct answers and no grades.")+p("Choose the reasoning closest to your own, even if none of the options captures your views perfectly. Your decisions will lead to a personalized interpretation and an unexpected scientific discovery that challenges it.")+p("This story is fictional, although the ecological concepts are real. Your answers stay in this page's memory and are not submitted to your instructor."),focus);actions([["Begin your adventure",()=>question(0)]]);}
+function intro(focus=true){set("<h2>What should we protect, and why?</h2>"+p("Imagine that you help run a small town. The town needs new buildings and roads, but plants and animals live in some of the places where people want to build.")+p("You will make five choices. Read the story on each page, then click the answer that best matches what you think. Sometimes two answers may sound good. Pick the one whose reason matters most to you. There is no right or wrong answer.")+p("At the end, you will find out what your choices say about the way you think. Then you will learn something new that may make you change your mind.")+p("This is a made-up story based on real ideas about nature. Your answers are not saved, graded, or sent to your teacher."),focus);actions([["Start the story",()=>question(0)]]);}
 function question(i){const q=questions[i];set('<div class="progress"><span>Decision '+(i+1)+' of 5</span><progress max="5" value="'+(i+1)+'" aria-label="Decision progress"></progress></div><h2>'+esc(q.title)+'</h2>'+(i===1?'<div class="context">'+esc(plans[state.answers[0]].context)+'</div>':"")+q.intro.map(p).join("")+"<h3>"+esc(q.prompt)+"</h3>");q.options.forEach(o=>choice(o,()=>{state.answers[i]=o.k;state.answers.length=i+1;if(i<4)question(i+1);else results();}));if(i>0)actions([["Previous decision",()=>{state.answers.length=i-1;question(i-1);},"secondary"]]);}
 function classify(answers){const counts={H:0,B:0,E:0};answers.forEach(k=>counts[k]++);const max=Math.max(...Object.values(counts));return {counts,leaders:Object.keys(counts).filter(k=>counts[k]===max)};}
-function results(){const {counts,leaders}=classify(state.answers);const headline=leaders.length===1?"Your strongest tendency: "+types[leaders[0]].name:"Your tendencies are mixed: "+leaders.map(k=>types[k].name).join(" and ");set("<h2>"+esc(headline)+"</h2>"+p("Your five choices suggest the following philosophical tendencies. This is an informal reflection exercise, not a validated assessment. Each decision contributes one point; your ethical views may be more complex.")+Object.keys(types).map(k=>'<div class="barrow"><div class="barlabel"><span>'+types[k].name+'</span><span>'+counts[k]+' of 5 choices</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:'+counts[k]*20+'%"></div></div></div>').join("")+Object.keys(types).map(k=>"<h3>"+types[k].name+"</h3>"+p(types[k].definition)).join("")+p("Your original recommendation was: "+plans[state.answers[0]].name+".")+p("The story is not over. New scientific evidence is about to put your reasoning to the test."));actions([["Continue: Five years later",revelation],["Review last decision",()=>{state.answers.length=4;question(4);},"secondary"]]);}
-function revelation(){const {leaders}=classify(state.answers);const original=state.answers[0];set("<h2>Five years later: new evidence</h2>"+p(original==="B"?"Your original recommendation preserved the wetland. Consider what the evidence reveals about why protecting it mattered.":"Your original recommendation would destroy the original wetland. Consider how the evidence tests the assumptions behind that trade-off.")+p("Imagine that you could go back to the time of your original decisions. The town asks you to review them.")+leaders.map(k=>'<section class="twist"><h3>'+esc(twists[k].title)+'</h3>'+twists[k].body.map(p).join("")+'<p><strong>Challenge:</strong> '+esc(twists[k].challenge)+'</p></section>').join("")+"<h3>"+(leaders.includes("B")?"How would you respond to the introduced plant?":"Knowing what you know now, what would you recommend?")+"</h3>");
- if(leaders.includes("B")){[{label:"Use targeted removal.",why:"Accept immediate deaths to prevent greater losses of life and native diversity."},{label:"Use gentler containment.",why:"Minimize immediate harm even at the risk of long-term ecological losses."},{label:"Do not intervene.",why:"Reject deliberate killing; accept the consequences of leaving the plant in place."}].forEach(o=>choice(o,()=>{state.management=o.label;revisionPage();}));}else addRevisionChoices();}
-function addRevisionChoices(){[{k:"H",label:"Build at the original site.",why:"Prioritize the full community center."},{k:"B",label:"Build on previously developed land.",why:"Preserve the original wetland and its inhabitants."},{k:"E",label:"Build and restore a larger wetland.",why:"Pursue the restoration compromise."},{k:"D",label:"Delay or redesign the project.",why:"Seek more evidence or another solution before making an irreversible decision."}].forEach(o=>choice(o,()=>{state.revision=o;finish();}));}
-function revisionPage(){set("<h2>Revisit your original recommendation</h2>"+p("You selected: "+state.management+" Now consider the original building decision. Would you change your recommendation in light of what you have learned?"));addRevisionChoices();}
-function finish(){const {leaders}=classify(state.answers);const original=state.answers[0];const changed=original!==state.revision.k;set("<h2>Your adventure is complete</h2>"+'<div class="context"><p><strong>Original recommendation:</strong> '+esc(plans[original].name)+'</p><p><strong>Revised recommendation:</strong> '+esc(state.revision.label)+'</p>'+(state.management?'<p><strong>Plant management decision:</strong> '+esc(state.management)+'</p>':"")+'<p><strong>Initial philosophical tendency:</strong> '+esc(leaders.map(k=>types[k].name).join(" and "))+'</p></div>'+p(changed?"You changed your recommendation. That does not necessarily mean you changed your philosophy: new facts can lead to different decisions under the same ethical principles.":"You retained your original recommendation. Consider whether the new evidence strengthened your reasoning or exposed a trade-off you are still willing to accept.")+"<h3>Reflect on your choices</h3><ol><li>Which ethical principle most influenced your decisions, and why?</li><li>What new evidence challenged your reasoning most strongly?</li><li>Did your philosophy change, or did only your understanding of the consequences change?</li><li>Would you have reasoned differently if the midge had been a beautiful butterfly or an endangered mammal?</li></ol><label for='reflection'><strong>Optional private reflection</strong></label><p class='muted'>This is not submitted or saved. Copy it before leaving if you want to keep it.</p><textarea id='reflection' placeholder='Explain your reasoning here…'></textarea><details><summary>Review your original five decisions</summary><ol>"+state.answers.map((k,i)=>{const o=questions[i].options.find(x=>x.k===k);return "<li><strong>"+esc(questions[i].title)+"</strong><br>"+esc(o.label)+" "+esc(o.why)+"</li>";}).join("")+"</ol></details><h3>Would you like to start over?</h3>"+p("Explore a different path or make your decisions again with the new evidence in mind. Starting over clears your choices and reflection."));actions([["Yes — start over",restart],["No — finish activity",()=>{if(!document.getElementById("complete-note")){const note=document.createElement("p");note.className="context";note.id="complete-note";note.setAttribute("role","status");note.textContent="Activity complete. You may now return to your Canvas course. Your choices have not been submitted.";root.append(note);note.scrollIntoView({block:"nearest"});}},"secondary"]]);}
+function results(){const {counts,leaders}=classify(state.answers);const headline=leaders.length===1?"You leaned toward "+types[leaders[0]].name:"You had a mix of two ways of thinking";set("<h2>"+esc(headline)+"</h2>"+p("People have different ideas about what makes a choice right or wrong. These ideas are part of what we call a philosophy: a way of thinking about the world. Here are three ways people think about protecting nature.")+Object.keys(types).map(k=>'<div class="barrow"><div class="barlabel"><span>'+types[k].name+'</span><span>'+counts[k]+' of 5 choices</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:'+counts[k]*20+'%"></div></div></div>').join("")+Object.keys(types).map(k=>"<h3>"+types[k].name+"</h3>"+p(types[k].definition)).join("")+p("Each answer counted once. These five questions are just a way to help you think about your own ideas. You may agree with more than one of these ways of thinking.")+p("Your first choice was: "+plans[state.answers[0]].name+".")+p("The story is not over! Scientists have just found out something that may make you think twice."));actions([["Find out what the scientists learned",revelation],["Go back one choice",()=>{state.answers.length=4;question(4);},"secondary"]]);}
+function revelation(){const {leaders}=classify(state.answers);const original=state.answers[0];set("<h2>Wait! There is new information.</h2>"+p("The town is about to make its final building decision. Remember your first vote: "+plans[original].name+". You now have a chance to hear what scientists have found and decide if you want to change your mind.")+leaders.map(k=>'<section class="twist"><h3>'+esc(twists[k].title)+'</h3>'+twists[k].body.map(p).join("")+'<p><strong>Think about it:</strong> '+esc(twists[k].challenge)+'</p></section>').join("")+"<h3>"+(leaders.includes("B")?"What would you do about the floating plants?":"What would you do about the new community center now?")+"</h3>");
+if(leaders.includes("B")){[{label:"Kill and remove the floating plants.",why:"Some living things will die now, but many other lives will be saved later."},{label:"Try the gentler method.",why:"Slow the spread and kill fewer living things now, even though the problem may get worse later."},{label:"Leave the floating plants alone.",why:"Do not kill them on purpose, even if many other living things die as a result."}].forEach(o=>choice(o,()=>{state.management=o.label;revisionPage();}));}else addRevisionChoices();}
+function addRevisionChoices(){[{k:"H",label:"Build on the wetland.",why:"Fill in the wetland and build the full center, including the full-size gym. The midges there will lose their home."},{k:"B",label:"Build on the old factory lot.",why:"Keep the wetland and its midges alive, but give up the indoor gym to pay for clearing the old concrete."},{k:"E",label:"Build on the wetland and repair the larger marsh.",why:"Fill in the small wetland, build a smaller gym, and bring back the larger marsh as a home for many kinds of living things."},{k:"D",label:"Wait or look for a different plan.",why:"Ask the town to spend more time studying the problem or finding another way to build the center. People will have to wait longer for its services."}].forEach(o=>choice(o,()=>{state.revision=o;finish();}));}
+function revisionPage(){set("<h2>Back to your first decision</h2>"+p("For the floating plants, you chose: "+state.management)+p("Now think about where the town should build the community center. Has this new problem changed what you think matters most when deciding what to protect? You can keep your first choice or make a new one."));addRevisionChoices();}
+function finish(){const {leaders}=classify(state.answers);const original=state.answers[0];const changed=original!==state.revision.k;set("<h2>Your adventure is complete</h2>"+'<div class="context"><p><strong>Your first building choice:</strong> '+esc(plans[original].name)+'</p><p><strong>Your final building choice:</strong> '+esc(state.revision.label)+'</p>'+(state.management?'<p><strong>Your choice about the floating plants:</strong> '+esc(state.management)+'</p>':"")+'<p><strong>Your way of thinking before the new information:</strong> '+esc(leaders.map(k=>types[k].name).join(" and "))+'</p></div>'+p(changed?"You changed your building choice. But that does not always mean you changed your philosophy. For example, someone who puts people first might decide to save the midges after learning that the midges help keep drinking water clean. Their reason is still to help people.":"You kept your first building choice. Think about why. Did the new information make you feel more sure about your choice? Or are there some risks you are still willing to take?")+"<h3>Think about your choices</h3><ol><li>Which of the three ways of thinking fits you best? Why?</li><li>What was the most surprising thing you learned?</li><li>Did you change what you think is important, or did you just learn new facts that helped you make a better choice?</li><li>Would you have made the same choices if the gray midges had been beautiful butterflies or cute animals? Why or why not?</li></ol><label for='reflection'><strong>Write down your thoughts if you wish.</strong></label><p class='muted'>Your teacher will not receive these answers. Copy your writing if you want to keep it.</p><textarea id='reflection' placeholder='What do you think?'></textarea><details><summary>See your five original choices</summary><ol>"+state.answers.map((k,i)=>{const o=questions[i].options.find(x=>x.k===k);return "<li><strong>"+esc(questions[i].title)+"</strong><br>"+esc(o.label)+" "+esc(o.why)+"</li>";}).join("")+"</ol></details><h3>Would you like to start over?</h3>"+p("You can play again, knowing what you know now. Or you can try different choices to see another ending. Starting over clears your answers and writing."));actions([["Yes — start over",restart],["No — finish",()=>{if(!document.getElementById("complete-note")){const note=document.createElement("p");note.className="context";note.id="complete-note";note.setAttribute("role","status");note.textContent="You are done! You can return to your Canvas course. Your answers have not been sent to your teacher.";root.append(note);note.scrollIntoView({block:"nearest"});}},"secondary"]]);}
 intro(false);
 </script></body></html>
